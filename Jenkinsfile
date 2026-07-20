@@ -105,8 +105,7 @@ pipeline {
                 sshagent(credentials: ['deploy-server-ssh']) {
                     sh """
                         # Ensure the target directory exists
-                        ssh -o StrictHostKeyChecking=no ec2-user@${params.ENVIRONMENT}-server 'mkdir -p /opt/myapp'
-
+                        ssh -o StrictHostKeyChecking=no ec2-user@${params.ENVIRONMENT}-server 'sudo mkdir -p /opt/myapp && sudo chown ec2-user:ec2-user /opt/myapp'
                         # Copy the latest docker-compose.yml from repo to deploy server
                         scp -o StrictHostKeyChecking=no docker-compose.yml ec2-user@${params.ENVIRONMENT}-server:/opt/myapp/docker-compose.yml
 
