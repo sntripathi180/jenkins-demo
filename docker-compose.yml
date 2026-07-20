@@ -1,0 +1,16 @@
+services:
+  frontend:
+    image: ${ECR_REGISTRY}/${FRONTEND_REPO}:${IMAGE_TAG}
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    image: ${ECR_REGISTRY}/${BACKEND_REPO}:${IMAGE_TAG}
+    ports:
+      - "5000:5000"
+    environment:
+      - APP_VERSION=${IMAGE_TAG}
+    restart: unless-stopped

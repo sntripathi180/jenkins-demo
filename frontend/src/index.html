@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MyApp Frontend</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 80px auto;
+      text-align: center;
+    }
+    #message {
+      font-size: 1.2rem;
+      color: #333;
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>MyApp Frontend</h1>
+  <p>This calls the backend API through Docker networking.</p>
+  <button onclick="fetchMessage()">Call Backend API</button>
+  <div id="message">No response yet</div>
+
+  <script>
+    async function fetchMessage() {
+      const el = document.getElementById('message');
+      el.textContent = 'Loading...';
+      try {
+        // In docker-compose, nginx proxies /api to the backend service (see nginx.conf)
+        const res = await fetch('/api/message');
+        const data = await res.json();
+        el.textContent = `${data.message} (version: ${data.version})`;
+      } catch (err) {
+        el.textContent = 'Error reaching backend: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
